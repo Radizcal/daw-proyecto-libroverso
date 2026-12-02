@@ -29,6 +29,87 @@ El modelo contempla las siguientes relaciones:
 
 <img width="1535" height="1024" alt="der" src="https://github.com/user-attachments/assets/a5e9c1a3-fa80-4b6a-aa21-4604687214d7" />
 
+
+```mermaid
+erDiagram
+    users {
+        BIGINT id PK
+        VARCHAR(100) name UK
+        VARCHAR(255) email UK
+        VARCHAR(255) password
+        VARCHAR(20) role
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    books {
+        BIGINT id PK
+        VARCHAR(200) title
+        VARCHAR(150) author
+        INT total_pages
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    user_books {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT book_id FK
+        DATE started_at
+        DATE completed_at
+        VARCHAR(20) status
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    reading_sessions {
+        BIGINT id PK
+        BIGINT user_book_id FK
+        INT pages_read
+        DATETIME read_at
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    characters {
+        BIGINT id PK
+        BIGINT user_id FK,UK
+        INT level
+        INT experience
+        INT coins
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    cosmetic_items {
+        BIGINT id PK
+        VARCHAR(100) name
+        VARCHAR(255) description
+        VARCHAR(50) category
+        INT price
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    inventory_items {
+        BIGINT id PK
+        BIGINT character_id FK
+        BIGINT cosmetic_item_id FK
+        DATETIME acquired_at
+        BOOLEAN is_equipped
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    users ||--o{ user_books : "tiene"
+    books ||--o{ user_books : "pertenece a"
+    user_books ||--o{ reading_sessions : "registra"
+    users ||--o| characters : "dispone de"
+    characters ||--o{ inventory_items : "contiene"
+    cosmetic_items ||--o{ inventory_items : "se adquiere en"
+```
+
+
 ## 3. Tablas
 
 ### 3.1. Tabla `users`
