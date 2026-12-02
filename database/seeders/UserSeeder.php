@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
             ['email' => 'admin@cifpaviles.es'],
             [
                 'name' => 'admin',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('Admin1234!'),
                 'role' => 'admin',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
             ['email' => 'user1@cifpaviles.es'],
             [
                 'name' => 'user1',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
             ['email' => 'user2@cifpaviles.es'],
             [
                 'name' => 'user2',
-                'password' => Hash::make('user321'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -47,7 +47,7 @@ class UserSeeder extends Seeder
             ['email' => 'user3@cifpaviles.es'],
             [
                 'name' => 'user3',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -58,7 +58,7 @@ class UserSeeder extends Seeder
             ['email' => 'user4@cifpaviles.es'],
             [
                 'name' => 'user4',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -69,7 +69,7 @@ class UserSeeder extends Seeder
             ['email' => 'user5@cifpaviles.es'],
             [
                 'name' => 'user5',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -80,7 +80,7 @@ class UserSeeder extends Seeder
             ['email' => 'user6@cifpaviles.es'],
             [
                 'name' => 'user6',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -91,7 +91,7 @@ class UserSeeder extends Seeder
             ['email' => 'user7@cifpaviles.es'],
             [
                 'name' => 'user7',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -102,7 +102,7 @@ class UserSeeder extends Seeder
             ['email' => 'user8@cifpaviles.es'],
             [
                 'name' => 'user8',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -113,7 +113,7 @@ class UserSeeder extends Seeder
             ['email' => 'user9@cifpaviles.es'],
             [
                 'name' => 'user9',
-                'password' => Hash::make('user123'),
+                'password' => Hash::make('User1234!'),
                 'role' => 'user',
                 'created_at' => now(),
                 'updated_at' => now(),
