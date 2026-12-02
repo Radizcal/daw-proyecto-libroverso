@@ -60,6 +60,6 @@ class AuthTest extends TestCase
         $response = $this->actingAs($user)
             ->postJson('/api/v1/logout');
 
-        $response->assertStatus(200);
+        $response->assertNoContent();
     }
 }

@@ -40,7 +40,7 @@
         },
         {
             "key": "password",
-            "value": "admin123",
+            "value": "Admin1234!",
             "type": "string"
         }
     ],

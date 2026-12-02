@@ -37,7 +37,7 @@ Cuerpo JSON:
 ```json
 {
     "name": "user1",
-    "password": "user123"
+    "password": "User1234!"
 }
 ```
 
