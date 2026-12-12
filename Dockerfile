@@ -1,6 +1,9 @@
 # Etapa 1: Compilar el frontend React
 FROM node:22-alpine AS frontend
 
+ENV VITE_API_URL=https://libroverso-backend.onrender.com/api/v1
+ENV VITE_BACKEND_URL=https://libroverso-backend.onrender.com
+
 WORKDIR /app/frontend
 
 COPY frontend/package*.json ./
