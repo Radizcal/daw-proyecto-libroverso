@@ -14,10 +14,10 @@ class AuthTest extends TestCase
     {
         parent::setUp();
 
-        $this->withHeaders([
-            'Origin' => 'http://localhost',
-            'Referer' => 'http://localhost',
-        ]);
+$this->withHeaders([
+    'Origin' => 'http://127.0.0.1:5173',
+    'Referer' => 'http://127.0.0.1:5173',
+]);
     }
 
     public function test_user_can_login(): void
