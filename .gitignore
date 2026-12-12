@@ -54,3 +54,7 @@ Homestead.yaml
 /storage/framework/views/*
 /storage/framework/testing/*
 /storage/logs/*
+
+# Dependencias y compilaciones en cualquier carpeta
+**/node_modules/
+**/dist/

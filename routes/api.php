@@ -18,7 +18,8 @@ Route::prefix('v1')->group(function () {
 
     // Rutas para consultar los libros y gestionar la biblioteca personal.
     Route::middleware('auth:sanctum')->group(function () {
-
+	
+	Route::get('/user', [AuthController::class, 'user']);
         Route::get('/books', [BookController::class, 'index']);
         Route::get('/books/{id}', [BookController::class, 'show']);
 
