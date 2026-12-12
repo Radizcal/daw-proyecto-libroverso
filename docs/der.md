@@ -178,6 +178,8 @@ El campo `pages_read` deberá ser mayor que cero y la aplicación comprobará qu
 
 Almacena los datos del personaje asociado a cada usuario.
 
+Las recompensas se conceden al registrar una sesión de lectura. Por cada página leída, el usuario obtiene 1 punto de experiencia y 1 moneda virtual. El personaje sube de nivel cuando alcanza la experiencia necesaria, calculada multiplicando su nivel actual por 50.
+
 **Justificación:**
 
 Cada usuario dispone de un único personaje que representa su progreso dentro de Libroverso.

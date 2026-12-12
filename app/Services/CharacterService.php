@@ -10,7 +10,7 @@ class CharacterService
     public function getByUserId(int $userId): Character
     {
         return Character::where('user_id', $userId)
-            ->with('inventoryItems')
+            ->with('inventoryItems.cosmeticItem')
             ->firstOrFail();
     }
 }

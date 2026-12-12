@@ -29,6 +29,14 @@ class AuthController extends Controller
         ], 200);
     }
 
+    // Obtener los datos del usuario autenticado.
+    public function user(Request $request): JsonResponse
+    {
+        return response()->json([
+            'user' => $request->user(),
+        ], 200);
+    }
+
     // Cerrar sesión.
     public function logout(Request $request)
     {
