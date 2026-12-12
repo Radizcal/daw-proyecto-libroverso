@@ -31,7 +31,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (DB::connection()->getDriverName() === 'mysql') {
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'pgsql'], true)) {
             DB::statement(
                 "ALTER TABLE user_books ADD CONSTRAINT chk_user_books_status CHECK (status IN ('reading', 'paused', 'completed'))"
             );

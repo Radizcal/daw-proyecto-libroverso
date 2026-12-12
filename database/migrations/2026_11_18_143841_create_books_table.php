@@ -17,7 +17,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (DB::connection()->getDriverName() === 'mysql') {
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'pgsql'], true)) {
             DB::statement(
                 'ALTER TABLE books ADD CONSTRAINT chk_books_total_pages CHECK (total_pages > 0)'
             );

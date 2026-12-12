@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+.git
+.github
+
+vendor
+node_modules
+**/node_modules
+**/dist
+
+.phpunit.result.cache
