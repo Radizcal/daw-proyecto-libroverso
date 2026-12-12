@@ -46,4 +46,4 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "php artisan migrate --force && exec apache2-foreground"]
+CMD ["sh", "-c", "php artisan migrate --force -vvv 2>&1 || exit 1; exec apache2-foreground"]
