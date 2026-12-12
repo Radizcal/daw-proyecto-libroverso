@@ -30,6 +30,14 @@ RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
 WORKDIR /var/www/html
 COPY . .
 
+# Crear carpetas necesarias para Laravel
+RUN mkdir -p bootstrap/cache \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/testing \
+    storage/framework/views \
+    storage/logs
+
 # Instalar dependencias de Laravel
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
