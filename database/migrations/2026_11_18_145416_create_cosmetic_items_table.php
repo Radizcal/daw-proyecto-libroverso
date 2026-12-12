@@ -21,7 +21,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (DB::connection()->getDriverName() === 'mysql') {
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'pgsql'], true)) {
             DB::statement(
                 'ALTER TABLE cosmetic_items ADD CONSTRAINT chk_cosmetic_items_price CHECK (price >= 0)'
             );

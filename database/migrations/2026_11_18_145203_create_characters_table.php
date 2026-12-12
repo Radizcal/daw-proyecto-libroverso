@@ -26,7 +26,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (DB::connection()->getDriverName() === 'mysql') {
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'pgsql'], true)) {
             DB::statement(
                 'ALTER TABLE characters ADD CONSTRAINT chk_characters_level CHECK (level >= 1)'
             );

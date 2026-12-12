@@ -23,7 +23,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        if (DB::connection()->getDriverName() === 'mysql') {
+        if (in_array(DB::connection()->getDriverName(), ['mysql', 'pgsql'], true)) {
             DB::statement(
                 'ALTER TABLE reading_sessions ADD CONSTRAINT chk_reading_sessions_pages_read CHECK (pages_read > 0)'
             );
