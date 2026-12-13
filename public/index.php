@@ -20,3 +20,8 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->handleRequest(Request::capture());
 error_log('DIAGNOSTICO FINAL PHP: estado='.http_response_code());
 error_log('DIAGNOSTICO FINAL PHP: cabeceras='.json_encode(headers_list()));
+
+$archivo = '';
+$linea = 0;
+$enviadas = headers_sent($archivo, $linea);
+error_log('DIAGNOSTICO FINAL PHP: headers_sent='.($enviadas ? 'sí' : 'no').' archivo='.$archivo.' linea='.$linea);
