@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdminUserBookController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\CharacterController;
@@ -16,14 +17,14 @@ Route::prefix('v1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
-    // Rutas para consultar los libros y gestionar la biblioteca personal.
+    // Rutas para usuarios autenticados.
     Route::middleware('auth:sanctum')->group(function () {
-	
-	Route::get('/user', [AuthController::class, 'user']);
+
+        Route::get('/user', [AuthController::class, 'user']);
         Route::get('/books', [BookController::class, 'index']);
         Route::get('/books/{id}', [BookController::class, 'show']);
 
-        // Rutas para gestionar la biblioteca personal.
+        // Biblioteca personal.
         Route::get('/my-books', [UserBookController::class, 'index']);
         Route::get('/my-books/{id}', [UserBookController::class, 'show']);
         Route::post('/my-books', [UserBookController::class, 'store']);
@@ -31,32 +32,33 @@ Route::prefix('v1')->group(function () {
         Route::patch('/my-books/{id}', [UserBookController::class, 'update']);
         Route::delete('/my-books/{id}', [UserBookController::class, 'destroy']);
 
-        // Rutas para registrar sesiones de lectura.
+        // Sesiones de lectura.
         Route::get('/reading-sessions', [ReadingSessionController::class, 'index']);
         Route::post('/reading-sessions', [ReadingSessionController::class, 'store']);
 
-        // Ruta para consultar el personaje del usuario.
+        // Personaje.
         Route::get('/character', [CharacterController::class, 'show']);
 
-        // Ruta para consultar el catálogo de objetos cosméticos.
+        // Objetos cosméticos.
         Route::get('/cosmetic-items', [CosmeticItemController::class, 'index']);
 
-        // Ruta para consultar el inventario del usuario.
+        // Inventario.
         Route::get('/inventory', [InventoryItemController::class, 'index']);
-
-        // Ruta para comprar objetos cosméticos.
         Route::post('/inventory', [InventoryItemController::class, 'store']);
-
-        // Ruta para equipar o desequipar objetos.
         Route::patch('/inventory/{id}', [InventoryItemController::class, 'update']);
     });
 
-    // Rutas para administrar los libros (solo admin).
+    // Rutas de administración (solo admin).
     Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
+        // Gestión del catálogo de libros.
         Route::post('/books', [BookController::class, 'store']);
         Route::put('/books/{id}', [BookController::class, 'update']);
         Route::patch('/books/{id}', [BookController::class, 'update']);
         Route::delete('/books/{id}', [BookController::class, 'destroy']);
+
+        // Gestión de las relaciones usuario-libro.
+        Route::get('/admin/user-books', [AdminUserBookController::class, 'index']);
+        Route::patch('/admin/user-books/{id}/status', [AdminUserBookController::class, 'updateStatus']);
     });
 });
