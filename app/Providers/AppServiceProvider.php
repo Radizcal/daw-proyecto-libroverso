@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Log::warning('DIAGNOSTICO: AppServiceProvider boot ejecutado');
+        error_log('DIAGNOSTICO PHP: AppServiceProvider boot ejecutado');
 
         Event::listen(RouteMatched::class, function (RouteMatched $event) {
             if ($event->request->is('sanctum/csrf-cookie')) {
