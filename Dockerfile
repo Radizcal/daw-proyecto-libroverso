@@ -56,6 +56,8 @@ RUN mkdir -p bootstrap/cache \
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
+RUN php artisan route:list --path=sanctum -v
+
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 10000
