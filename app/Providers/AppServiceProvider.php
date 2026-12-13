@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::listen(RouteMatched::class, function (RouteMatched $event) {
             if ($event->request->is('sanctum/csrf-cookie')) {
-                Log::info('DIAGNOSTICO CSRF: ruta encontrada', [
+                Log::warning('DIAGNOSTICO CSRF: ruta encontrada', [
                     'action' => $event->route->getActionName(),
                     'middleware' => $event->route->gatherMiddleware(),
                 ]);
@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(RequestHandled::class, function (RequestHandled $event) {
             if ($event->request->is('sanctum/csrf-cookie')) {
-                Log::info('DIAGNOSTICO CSRF: respuesta', [
+                Log::warning('DIAGNOSTICO CSRF: respuesta', [
                     'status' => $event->response->getStatusCode(),
                     'content_type' => $event->response->headers->get('Content-Type'),
                     'set_cookie' => $event->response->headers->has('Set-Cookie'),
@@ -37,3 +37,4 @@ class AppServiceProvider extends ServiceProvider
         });
     }
 }
+
