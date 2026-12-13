@@ -18,3 +18,5 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $app->handleRequest(Request::capture());
+error_log('DIAGNOSTICO FINAL PHP: estado='.http_response_code());
+error_log('DIAGNOSTICO FINAL PHP: cabeceras='.json_encode(headers_list()));
