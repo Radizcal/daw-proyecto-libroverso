@@ -22,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
 
+        // Evitar redirecciones a login en las peticiones de la API.
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('api/*') ? null : route('login')
+        );
+
         // Registrar el middleware de administración.
         $middleware->alias([
             'admin' => AdminMiddleware::class,

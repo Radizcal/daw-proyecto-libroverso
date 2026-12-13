@@ -7,6 +7,7 @@ import ReadingSessionsPage from './pages/ReadingSessionsPage'
 import CharacterPage from './pages/CharacterPage'
 import ShopPage from './pages/ShopPage'
 import AdminBooksPage from './pages/AdminBooksPage'
+import AdminUserBooksPage from './pages/AdminUserBooksPage'
 import './App.css'
 
 function AppContent() {
@@ -70,12 +71,21 @@ function AppContent() {
         </button>
 
         {user.role === 'admin' && (
-          <button
-            className={activeSection === 'admin' ? 'active' : ''}
-            onClick={() => setActiveSection('admin')}
-          >
-            Administración
-          </button>
+          <>
+            <button
+              className={activeSection === 'admin' ? 'active' : ''}
+              onClick={() => setActiveSection('admin')}
+            >
+              Administración del catálogo
+            </button>
+
+            <button
+              className={activeSection === 'admin-user-books' ? 'active' : ''}
+              onClick={() => setActiveSection('admin-user-books')}
+            >
+              Bibliotecas de usuarios
+            </button>
+          </>
         )}
       </nav>
 
@@ -87,6 +97,10 @@ function AppContent() {
 
       {activeSection === 'admin' && user.role === 'admin' && (
         <AdminBooksPage />
+      )}
+
+      {activeSection === 'admin-user-books' && user.role === 'admin' && (
+        <AdminUserBooksPage />
       )}
     </main>
   )

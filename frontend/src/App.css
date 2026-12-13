@@ -393,6 +393,19 @@ button:disabled {
   font-weight: 600;
 }
 
+@media (max-width: 800px) {
+  .section-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-nav button {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}
+
 @media (max-width: 480px) {
   .section-nav {
     gap: 6px;
@@ -995,5 +1008,84 @@ button:disabled {
 
   .admin-book-actions {
     flex-direction: column;
+  }
+}
+
+
+/* Administración de bibliotecas de usuarios */
+
+.admin-user-book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.admin-user-book-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #ffffff, #fbf6fc);
+  border: 1px solid #eadff3;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(91, 61, 119, .07);
+}
+
+.admin-user-book-card h4 {
+  margin-bottom: 14px;
+  color: #75519a;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.admin-user-book-info p {
+  margin-top: 9px;
+  color: #796d83;
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-user-book-info strong {
+  color: #51435f;
+}
+
+.admin-user-book-controls {
+  display: grid;
+  gap: 11px;
+}
+
+.admin-user-book-controls label {
+  color: #51435f;
+  font-weight: 600;
+}
+
+.admin-user-book-controls select {
+  width: 100%;
+  padding: 11px;
+  color: #51435f;
+  background: white;
+  border: 1px solid #dfd1eb;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.admin-user-book-controls select:focus {
+  outline: 2px solid #b69ad5;
+  border-color: transparent;
+}
+
+.admin-user-book-controls button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .admin-user-book-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-user-book-card {
+    padding: 20px;
   }
 }
