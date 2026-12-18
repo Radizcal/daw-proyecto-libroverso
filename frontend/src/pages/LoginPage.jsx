@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export default function LoginPage({ onLogin }) {
-  const [name, setName] = useState('')
+  const [login, setLogin] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -12,12 +12,12 @@ export default function LoginPage({ onLogin }) {
     setLoading(true)
 
     try {
-      await onLogin({ name, password })
+      await onLogin({ login, password })
     } catch (error) {
       let message = 'No se ha podido iniciar sesión. Comprueba tus datos.'
 
       if (error.response?.status === 401) {
-        message = 'El nombre de usuario o la contraseña no son correctos.'
+        message = 'El correo electrónico o nombre de usuario, o la contraseña, no son correctos.'
       } else {
         message =
           error.response?.data?.detail ||
@@ -38,12 +38,12 @@ export default function LoginPage({ onLogin }) {
         <p>Tu aventura de lectura comienza aquí.</p>
 
         <form onSubmit={handleSubmit}>
-          <label htmlFor="name">Nombre de usuario</label>
+          <label htmlFor="login">Correo electrónico o nombre de usuario</label>
           <input
-            id="name"
+            id="login"
             type="text"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            value={login}
+            onChange={(event) => setLogin(event.target.value)}
             required
             autoComplete="username"
           />

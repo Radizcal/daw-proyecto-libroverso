@@ -9,16 +9,27 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Iniciar sesión.
+    // Iniciar sesión mediante nombre de usuario o correo electrónico.
+    // Se aceptan tanto el campo nuevo "login" como el antiguo "name".
     public function login(Request $request): JsonResponse
     {
         $credentials = $request->validate([
-            'name' => 'required|string',
+            'login' => 'required_without:name|string',
+            'name' => 'required_without:login|string',
             'password' => 'required|string',
         ]);
 
-        if (! Auth::attempt($credentials)) {
-            abort(401, 'El nombre de usuario o la contraseña no son correctos.');
+        $identifier = $credentials['login'] ?? $credentials['name'];
+
+        $field = str_contains($identifier, '@')
+            ? 'email'
+            : 'name';
+
+        if (! Auth::attempt([
+            $field => $identifier,
+            'password' => $credentials['password'],
+        ])) {
+            abort(401, 'El correo electrónico o nombre de usuario, o la contraseña, no son correctos.');
         }
 
         $request->session()->regenerate();
